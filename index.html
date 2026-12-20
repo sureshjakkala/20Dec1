@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SunAI CRM Dashboard</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--text:#172033;--muted:#718096;--line:#e6ebf2;--primary:#315efb;--primary2:#eaf0ff;--green:#159b72;--red:#dc5360;--amber:#d99018;--shadow:0 8px 24px rgba(25,42,70,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#111b31;color:#dbe4f5;padding:24px 16px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px;font-size:20px;font-weight:800;color:#fff}.brand-mark{width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,#6388ff,#315efb);display:grid;place-items:center;color:white;font-weight:900}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#8290aa;padding:12px 12px 8px}.nav button{width:100%;border:0;background:transparent;color:#aebbd1;padding:11px 12px;border-radius:9px;text-align:left;display:flex;gap:12px;align-items:center;cursor:pointer;font:inherit;margin:2px 0}.nav button:hover,.nav button.active{background:#233354;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;padding:14px 12px;color:#8492ab;font-size:12px;border-top:1px solid #293651}.main{flex:1;min-width:0}.topbar{height:72px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.crumb{font-weight:700;font-size:16px}.top-actions{display:flex;gap:10px;align-items:center}.date-pill,.icon-btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 12px;color:var(--text)}.icon-btn{cursor:pointer}.avatar{width:34px;height:34px;border-radius:50%;background:#e5ebff;color:#315efb;display:grid;place-items:center;font-weight:800}.content{padding:28px 30px 40px;max-width:1600px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.page-head h1{font-size:24px;margin:0 0 4px;letter-spacing:-.5px}.sub{color:var(--muted)}.btn{border:0;border-radius:9px;background:var(--primary);color:white;padding:10px 15px;font-weight:650;cursor:pointer}.btn:hover{filter:brightness(.95)}.btn.secondary{background:#eef2f8;color:#34425a}.btn.danger{background:#fff0f1;color:var(--red)}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.filters input,.filters select,.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:var(--panel);color:var(--text);font:inherit;min-width:130px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow);min-width:0}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:600}.kpi-icon{width:34px;height:34px;border-radius:10px;background:var(--primary2);display:grid;place-items:center;color:var(--primary);font-size:16px}.kpi-value{font-size:26px;font-weight:800;letter-spacing:-.7px;margin:12px 0 2px}.kpi-foot{font-size:11px;color:var(--muted)}.positive{color:var(--green);font-weight:700}.negative{color:var(--red);font-weight:700}.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px}.card-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;font-weight:750}.card-title small{font-weight:500;color:var(--muted)}.bars{height:205px;display:flex;align-items:end;gap:12px;padding:10px 4px 0;border-bottom:1px solid var(--line)}.bar-group{height:100%;flex:1;display:flex;align-items:end;justify-content:center;gap:4px;position:relative}.bar{width: min(23px,38%);border-radius:5px 5px 0 0;background:#b9c9ff;min-height:3px}.bar.primary{background:var(--primary)}.bar-labels{display:flex;justify-content:space-around;color:var(--muted);font-size:10px;padding-top:8px}.pipeline{display:flex;flex-direction:column;gap:13px}.pipe-row{display:grid;grid-template-columns:90px 1fr 34px;gap:10px;align-items:center;font-size:12px}.track{height:9px;background:#edf1f7;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--primary);border-radius:20px}.table-card{padding:0;overflow:hidden}.table-head{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;padding:13px 17px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);background:#fbfcfe}td{font-size:12px}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#edf1f7;color:#5b667a}.status.qualified,.status.won{background:#e7f7f1;color:#12835f}.status.new{background:#edf2ff;color:#315efb}.status.proposal{background:#fff5df;color:#a66b08}.status.lost{background:#fff0f1;color:#c44754}.status.contacted{background:#f0eaff;color:#7650bb}.actions{display:flex;gap:6px}.small-btn{border:1px solid var(--line);background:white;border-radius:6px;padding:5px 8px;cursor:pointer;color:#536078}.empty{padding:35px;text-align:center;color:var(--muted)}.page{display:none}.page.active{display:block}.modal-backdrop{position:fixed;inset:0;background:#10182888;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.show{display:flex}.modal{background:var(--panel);border-radius:15px;padding:22px;width:min(600px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0003}.modal h2{margin:0 0 18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;font-weight:700;color:var(--muted)}.field.full{grid-column:1/-1}.field input,.field select,.field textarea{width:100%}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.toast{position:fixed;right:22px;bottom:22px;background:#172033;color:white;padding:12px 16px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:30}.toast.show{display:block}.hint{font-size:11px;color:var(--muted);margin-top:8px}.metric-row{display:flex;gap:10px;flex-wrap:wrap}.metric-chip{background:#f2f5fa;border-radius:8px;padding:8px 11px;font-size:11px;color:#5c6880}.metric-chip b{color:var(--text)}.dark{--bg:#0c1424;--panel:#151f32;--text:#edf2fa;--muted:#9aa9bf;--line:#29364c;--primary2:#1d315c;--shadow:0 8px 24px #0002}.dark th{background:#19263b}.dark .btn.secondary,.dark .metric-chip{background:#24334b;color:#d8e2f3}.dark .small-btn{background:#18243a;color:#dbe4f5;border-color:var(--line)}.dark .track{background:#29364c}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}
+@media(max-width:720px){.sidebar{width:65px;padding:18px 8px}.brand{padding:0 6px 25px}.brand span:last-child,.nav-label,.nav button .nav-text,.sidebar-bottom{display:none}.nav button{justify-content:center;padding:12px 5px}.topbar{padding:0 15px}.content{padding:20px 14px}.top-actions .date-pill{display:none}.page-head{flex-direction:column}.grid{gap:10px}.card{padding:13px}.kpi-value{font-size:21px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.kpi-value{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">S</div><span>SunAI <small style="display:block;font-size:10px;color:#8fa0bd;font-weight:500;letter-spacing:1.5px">BUSINESS CRM</small></span></div>
+  <div class="nav-label">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">▦</span><span class="nav-text">Overview</span></button>
+    <button data-page="leads"><span class="ico">◎</span><span class="nav-text">Leads</span></button>
+    <button data-page="customers"><span class="ico">♙</span><span class="nav-text">Customers</span></button>
+    <button data-page="deals"><span class="ico">◇</span><span class="nav-text">Deals & Pipeline</span></button>
+    <button data-page="activities"><span class="ico">✓</span><span class="nav-text">Activities</span></button>
+  </nav>
+  <div class="nav-label">Manage</div>
+  <nav class="nav">
+    <button data-page="reports"><span class="ico">▤</span><span class="nav-text">Reports</span></button>
+    <button data-page="settings"><span class="ico">⚙</span><span class="nav-text">Settings & Backup</span></button>
+  </nav>
+  <div class="sidebar-bottom">SunAI CRM · Prototype v1.0<br>Data is saved in this browser</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="crumb" id="crumb">Overview</div>
+    <div class="top-actions"><span class="date-pill" id="today"></span><button class="icon-btn" id="themeBtn" title="Toggle theme">☾</button><div class="avatar">SA</div></div>
+  </header>
+  <div class="content">
+    <section class="page active" id="page-overview">
+      <div class="page-head"><div><h1>Good day, SunAI team 👋</h1><div class="sub">Here's what's happening with your customer relationships.</div></div><button class="btn" onclick="openLeadModal()">＋ Add new lead</button></div>
+      <div class="grid" id="overviewKpis"></div>
+      <div class="two-col">
+        <div class="card"><div class="card-title">Lead generation <small>Last 6 months</small></div><div class="bars" id="leadBars"></div><div class="bar-labels" id="barLabels"></div></div>
+        <div class="card"><div class="card-title">Sales pipeline <small>By stage</small></div><div class="pipeline" id="pipeline"></div><div class="hint">Counts are based on your current CRM records.</div></div>
+      </div>
+      <div class="card table-card"><div class="table-head"><b>Recent leads</b><button class="btn secondary" onclick="showPage('leads')">View all leads →</button></div><div class="table-wrap"><table><thead><tr><th>Lead / Company</th><th>Contact</th><th>Source</th><th>Value</th><th>Stage</th><th>Follow-up</th></tr></thead><tbody id="recentLeads"></tbody></table></div></div>
+    </section>
+    <section class="page" id="page-leads">
+      <div class="page-head"><div><h1>Leads</h1><div class="sub">Capture, qualify and manage prospective customers.</div></div><button class="btn" onclick="openLeadModal()">＋ Add lead</button></div>
+      <div class="filters"><input id="leadSearch" placeholder="Search leads or company..." oninput="renderLeads()"><select id="stageFilter" onchange="renderLeads()"><option value="">All stages</option><option>New</option><option>Contacted</option><option>Qualified</option><option>Proposal</option><option>Won</option><option>Lost</option></select><select id="sourceFilter" onchange="renderLeads()"><option value="">All sources</option><option>Website</option><option>Referral</option><option>Social media</option><option>Campaign</option><option>Walk-in</option><option>Other</option></select></div>
+      <div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Lead / Company</th><th>Contact</th><th>Phone</th><th>Source</th><th>Value</th><th>Stage</th><th>Follow-up</th><th>Actions</th></tr></thead><tbody id="leadsTable"></tbody></table></div><div class="hint" style="padding:12px 17px">Tip: Select Edit to update a lead's stage, estimated value or follow-up date.</div></div>
+    </section>
+    <section class="page" id="page-customers">
+      <div class="page-head"><div><h1>Customers</h1><div class="sub">Your converted B2B and B2C customer directory.</div></div><button class="btn" onclick="openCustomerModal()">＋ Add customer</button></div>
+      <div class="filters"><input id="customerSearch" placeholder="Search customers..." oninput="renderCustomers()"><select id="typeFilter" onchange="renderCustomers()"><option value="">All customer types</option><option>B2B</option><option>B2C</option></select></div>
+      <div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Customer / Company</th><th>Type</th><th>Contact person</th><th>Phone</th><th>Email</th><th>City</th><th>Actions</th></tr></thead><tbody id="customersTable"></tbody></table></div></div>
+    </section>
+    <section class="page" id="page-deals">
+      <div class="page-head"><div><h1>Deals & Pipeline</h1><div class="sub">Track opportunity value and movement through your sales process.</div></div><button class="btn" onclick="openLeadModal()">＋ Add opportunity</button></div>
+      <div class="grid" id="dealKpis"></div>
+      <div class="card"><div class="card-title">Opportunity pipeline <small>Estimated deal value by stage</small></div><div class="pipeline" id="dealPipeline"></div></div>
+    </section>
+    <section class="page" id="page-activities">
+      <div class="page-head"><div><h1>Activities & Follow-ups</h1><div class="sub">Stay on top of customer calls, meetings and next actions.</div></div><button class="btn" onclick="openActivityModal()">＋ Add activity</button></div>
+      <div class="filters"><select id="activityFilter" onchange="renderActivities()"><option value="">All activities</option><option>Call</option><option>Email</option><option>Meeting</option><option>Visit</option><option>Task</option></select></div>
+      <div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Activity</th><th>Lead / Customer</th><th>Notes</th><th>Status</th><th>Actions</th></tr></thead><tbody id="activitiesTable"></tbody></table></div></div>
+    </section>
+    <section class="page" id="page-reports">
+      <div class="page-head"><div><h1>CRM Reports</h1><div class="sub">A quick view of lead quality, conversion and sales opportunities.</div></div><button class="btn secondary" onclick="exportCSV()">↓ Export leads CSV</button></div>
+      <div class="grid" id="reportKpis"></div>
+      <div class="card"><div class="card-title">Lead summary by stage</div><div id="reportStages" class="pipeline"></div></div>
+      <p class="hint">Reports reflect records currently stored in this browser. Export regularly to keep an external backup.</p>
+    </section>
+    <section class="page" id="page-settings">
+      <div class="page-head"><div><h1>Settings & Backup</h1><div class="sub">Manage your CRM data and protect your records.</div></div></div>
+      <div class="two-col">
+        <div class="card"><div class="card-title">Data backup</div><p class="sub">Download your leads, customers and activities as a JSON backup. Restore it on this browser later.</p><button class="btn" onclick="backupData()">Download JSON backup</button> <button class="btn secondary" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input id="restoreFile" type="file" accept="application/json" hidden onchange="restoreData(event)"><p class="hint">Keep backups in a secure location. Restoring replaces the current CRM records.</p></div>
+        <div class="card"><div class="card-title">Demo data</div><p class="sub">The dashboard starts with clearly labelled sample records so you can explore the features.</p><button class="btn secondary" onclick="resetDemo()">Reset demo data</button> <button class="btn danger" onclick="clearData()">Delete all CRM data</button><p class="hint">Do not enter confidential customer information into a shared or public computer.</p></div>
+      </div>
+      <div class="card"><div class="card-title">About this version</div><p>SunAI CRM is a standalone HTML prototype. Data is saved only in this browser using LocalStorage. It does not provide secure login, multi-user access, cloud sync or centralized backups. Those features require a secure backend and database.</p></div>
+    </section>
+  </div>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><h2 id="modalTitle">Add record</h2><form id="recordForm" onsubmit="saveRecord(event)"><div class="form-grid" id="formFields"></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Save record</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='sunai_crm_v1';
+const stages=['New','Contacted','Qualified','Proposal','Won','Lost'];
+const demo={
+leads:[
+{id:1,name:'Aarav Industries',contact:'Rahul Mehta',phone:'+91 98765 43210',email:'rahul@aarav.example',city:'Hyderabad',type:'B2B',source:'Referral',value:850000,stage:'Qualified',follow:'2026-12-22',date:'2026-12-02'},
+{id:2,name:'Priya Sharma',contact:'Priya Sharma',phone:'+91 98765 12345',email:'priya@example.com',city:'Bengaluru',type:'B2C',source:'Website',value:45000,stage:'Contacted',follow:'2026-12-20',date:'2026-12-08'},
+{id:3,name:'Metro Engineering',contact:'Vikram Rao',phone:'+91 99887 66554',email:'vikram@metro.example',city:'Chennai',type:'B2B',source:'Campaign',value:1250000,stage:'Proposal',follow:'2026-12-21',date:'2026-11-28'},
+{id:4,name:'Kavya Reddy',contact:'Kavya Reddy',phone:'+91 91234 56789',email:'kavya@example.com',city:'Hyderabad',type:'B2C',source:'Social media',value:28000,stage:'New',follow:'2026-12-24',date:'2026-12-17'},
+{id:5,name:'Pioneer Projects',contact:'Sandeep Jain',phone:'+91 90000 11122',email:'sandeep@pioneer.example',city:'Pune',type:'B2B',source:'Walk-in',value:640000,stage:'Won',follow:'',date:'2026-11-14'},
+{id:6,name:'GreenTech Solutions',contact:'Anita Das',phone:'+91 90909 80808',email:'anita@greentech.example',city:'Mumbai',type:'B2B',source:'Referral',value:530000,stage:'Lost',follow:'',date:'2026-11-10'},
+{id:7,name:'Arjun Nair',contact:'Arjun Nair',phone:'+91 98888 77777',email:'arjun@example.com',city:'Kochi',type:'B2C',source:'Website',value:62000,stage:'Contacted',follow:'2026-12-23',date:'2026-12-13'}
+],
+customers:[
+{id:101,name:'Pioneer Projects',type:'B2B',contact:'Sandeep Jain',phone:'+91 90000 11122',email:'sandeep@pioneer.example',city:'Pune'},
+{id:102,name:'Meera Iyer',type:'B2C',contact:'Meera Iyer',phone:'+91 91111 22222',email:'meera@example.com',city:'Hyderabad'}
+],
+activities:[
+{id:201,date:'2026-12-20',kind:'Call',related:'Priya Sharma',notes:'Discuss product requirements and pricing.',status:'Planned'},
+{id:202,date:'2026-12-21',kind:'Meeting',related:'Metro Engineering',notes:'Review commercial proposal.',status:'Planned'},
+{id:203,date:'2026-12-18',kind:'Email',related:'Aarav Industries',notes:'Shared product catalogue.',status:'Completed'}
+]};
+let db=loadData(),editing=null,modalType='lead';
+function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(demo)}catch(e){return structuredClone(demo)}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0})}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumb').textContent=({overview:'Overview',leads:'Leads',customers:'Customers',deals:'Deals & Pipeline',activities:'Activities',reports:'CRM Reports',settings:'Settings & Backup'})[name];renderAll()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾'};
+function kpi(label,value,icon,foot='Based on current CRM data'){return `<div class="card"><div class="kpi-top"><span>${label}</span><span class="kpi-icon">${icon}</span></div><div class="kpi-value">${value}</div><div class="kpi-foot">${foot}</div></div>`}
+function renderOverview(){
+let l=db.leads,open=l.filter(x=>!['Won','Lost'].includes(x.stage)),won=l.filter(x=>x.stage==='Won'),pipeline=open.reduce((s,x)=>s+Number(x.value||0),0),wonVal=won.reduce((s,x)=>s+Number(x.value||0),0),rate=l.length?Math.round(won.length/l.length*100):0;
+document.getElementById('overviewKpis').innerHTML=kpi('Total leads',l.length,'◎')+kpi('Open opportunities',open.length,'◇')+kpi('Pipeline value',money(pipeline),'₹')+kpi('Won deal value',money(wonVal),'↗')+kpi('Customers',db.customers.length,'♙')+kpi('Conversion rate',rate+'%','％','Won leads ÷ all leads')+kpi('Follow-ups due',l.filter(x=>x.follow&&x.follow<=new Date().toISOString().slice(0,10)&&!['Won','Lost'].includes(x.stage)).length,'◷')+kpi('Won deals',won.length,'✓');
+let months=['Jul','Aug','Sep','Oct','Nov','Dec'],counts=[3,5,4,7,6,l.length];let max=Math.max(...counts,1);
+document.getElementById('leadBars').innerHTML=counts.map((v,i)=>`<div class="bar-group"><div class="bar ${i===5?'primary':''}" style="height:${Math.max(4,v/max*90)}%"></div></div>`).join('');
+document.getElementById('barLabels').innerHTML=months.map(m=>`<span>${m}</span>`).join('');
+document.getElementById('pipeline').innerHTML=stages.map(s=>{let n=l.filter(x=>x.stage===s).length;return `<div class="pipe-row"><span>${s}</span><div class="track"><div class="fill" style="width:${l.length?n/l.length*100:0}%"></div></div><b>${n}</b></div>`}).join('');
+document.getElementById('recentLeads').innerHTML=l.slice().sort((a,b)=>(b.id-a.id)).slice(0,5).map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="sub">${x.type||'—'} · ${esc(x.city||'')}</span></td><td>${esc(x.contact||'—')}</td><td>${esc(x.source||'—')}</td><td>${money(x.value)}</td><td>${status(x.stage)}</td><td>${x.follow||'—'}</td></tr>`).join('')||emptyRow(6);
+}
+function status(s){return `<span class="status ${String(s||'').toLowerCase()}">${esc(s||'—')}</span>`}
+function emptyRow(n){return `<tr><td colspan="${n}" class="empty">No records found. Add your first record to get started.</td></tr>`}
+function renderLeads(){let q=(document.getElementById('leadSearch')?.value||'').toLowerCase(),st=document.getElementById('stageFilter')?.value||'',so=document.getElementById('sourceFilter')?.value||'';let rows=db.leads.filter(x=>(!q||[x.name,x.contact,x.email,x.city].join(' ').toLowerCase().includes(q))&&(!st||x.stage===st)&&(!so||x.source===so));document.getElementById('leadsTable').innerHTML=rows.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="sub">${x.type||'—'} · ${esc(x.city||'')}</span></td><td>${esc(x.contact||'—')}</td><td>${esc(x.phone||'—')}</td><td>${esc(x.source||'—')}</td><td>${money(x.value)}</td><td>${status(x.stage)}</td><td>${x.follow||'—'}</td><td><div class="actions"><button class="small-btn" onclick="editLead(${x.id})">Edit</button><button class="small-btn" onclick="deleteRecord('leads',${x.id})">Delete</button></div></td></tr>`).join('')||emptyRow(8)}
+function renderCustomers(){let q=(document.getElementById('customerSearch')?.value||'').toLowerCase(),ty=document.getElementById('typeFilter')?.value||'';let rows=db.customers.filter(x=>(!q||[x.name,x.contact,x.email,x.city].join(' ').toLowerCase().includes(q))&&(!ty||x.type===ty));document.getElementById('customersTable').innerHTML=rows.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${status(x.type)}</td><td>${esc(x.contact||'—')}</td><td>${esc(x.phone||'—')}</td><td>${esc(x.email||'—')}</td><td>${esc(x.city||'—')}</td><td><div class="actions"><button class="small-btn" onclick="editCustomer(${x.id})">Edit</button><button class="small-btn" onclick="deleteRecord('customers',${x.id})">Delete</button></div></td></tr>`).join('')||emptyRow(7)}
+function renderActivities(){let f=document.getElementById('activityFilter')?.value||'',rows=db.activities.filter(x=>!f||x.kind===f).sort((a,b)=>a.date.localeCompare(b.date));document.getElementById('activitiesTable').innerHTML=rows.map(x=>`<tr><td>${x.date}</td><td><b>${esc(x.kind)}</b></td><td>${esc(x.related)}</td><td>${esc(x.notes)}</td><td>${status(x.status)}</td><td><div class="actions"><button class="small-btn" onclick="editActivity(${x.id})">Edit</button><button class="small-btn" onclick="deleteRecord('activities',${x.id})">Delete</button></div></td></tr>`).join('')||emptyRow(6)}
+function renderDeals(){let l=db.leads,open=l.filter(x=>!['Won','Lost'].includes(x.stage)),won=l.filter(x=>x.stage==='Won'),v=open.reduce((s,x)=>s+Number(x.value||0),0);document.getElementById('dealKpis').innerHTML=kpi('Open deals',open.length,'◇')+kpi('Pipeline value',money(v),'₹')+kpi('Won deals',won.length,'✓')+kpi('Lost deals',l.filter(x=>x.stage==='Lost').length,'×');document.getElementById('dealPipeline').innerHTML=stages.map(s=>{let a=l.filter(x=>x.stage===s),sum=a.reduce((t,x)=>t+Number(x.value||0),0);return `<div class="pipe-row" style="grid-template-columns:90px 1fr 110px"><span>${s}</span><div class="track"><div class="fill" style="width:${v+sum?sum/(v+sum)*100:0}%"></div></div><b>${money(sum)}</b></div>`}).join('')}
+function renderReports(){let l=db.leads,won=l.filter(x=>x.stage==='Won').length;document.getElementById('reportKpis').innerHTML=kpi('Total leads',l.length,'◎')+kpi('Won leads',won,'✓')+kpi('Lead conversion',l.length?Math.round(won/l.length*100)+'%':'0%','％')+kpi('Total opportunity value',money(l.reduce((s,x)=>s+Number(x.value||0),0)),'₹');document.getElementById('reportStages').innerHTML=stages.map(s=>{let a=l.filter(x=>x.stage===s);return `<div class="pipe-row" style="grid-template-columns:90px 1fr 55px"><span>${s}</span><div class="track"><div class="fill" style="width:${l.length?a.length/l.length*100:0}%"></div></div><b>${a.length} (${l.length?Math.round(a.length/l.length*100):0}%)</b></div>`}).join('')}
+function renderAll(){renderOverview();renderLeads();renderCustomers();renderActivities();renderDeals();renderReports()}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(title,fields,type,id=null,data={}){modalType=type;editing=id;document.getElementById('modalTitle').textContent=(id?'Edit ':'Add ')+title;document.getElementById('formFields').innerHTML=fields.map(f=>`<div class="field ${f.full?'full':''}"><label>${f.label}</label>${f.options?`<select name="${f.name}" ${f.required?'required':''}>${f.options.map(o=>`<option ${data[f.name]===o?'selected':''}>${o}</option>`).join('')}</select>`:`<input name="${f.name}" type="${f.type||'text'}" value="${esc(data[f.name]??'')}" placeholder="${f.placeholder||''}" ${f.required?'required':''} ${f.step?'step="'+f.step+'"':''}>`}</div>`).join('');document.getElementById('modalBackdrop').classList.add('show')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}
+const leadFields=[{name:'name',label:'Lead / Company name',required:true},{name:'contact',label:'Contact person'},{name:'phone',label:'Phone'},{name:'email',label:'Email',type:'email'},{name:'city',label:'City'},{name:'type',label:'Customer type',options:['B2B','B2C']},{name:'source',label:'Lead source',options:['Website','Referral','Social media','Campaign','Walk-in','Other']},{name:'value',label:'Estimated deal value (₹)',type:'number',step:'1'},{name:'stage',label:'Stage',options:stages},{name:'follow',label:'Next follow-up',type:'date'},{name:'date',label:'Lead created date',type:'date'}];
+function openLeadModal(data={},id=null){openModal('lead',leadFields,'lead',id,data)}
+function editLead(id){let x=db.leads.find(x=>x.id===id);openLeadModal(x,id)}
+function openCustomerModal(data={},id=null){openModal('customer',[{name:'name',label:'Customer / Company name',required:true},{name:'type',label:'Customer type',options:['B2B','B2C']},{name:'contact',label:'Contact person'},{name:'phone',label:'Phone'},{name:'email',label:'Email',type:'email'},{name:'city',label:'City'}],'customer',id,data)}
+function editCustomer(id){openCustomerModal(db.customers.find(x=>x.id===id),id)}
+function openActivityModal(data={},id=null){openModal('activity',[{name:'date',label:'Activity date',type:'date',required:true},{name:'kind',label:'Activity type',options:['Call','Email','Meeting','Visit','Task']},{name:'related',label:'Lead / Customer',required:true},{name:'notes',label:'Notes',full:true},{name:'status',label:'Status',options:['Planned','Completed','Overdue']}],'activity',id,data)}
+function editActivity(id){openActivityModal(db.activities.find(x=>x.id===id),id)}
+function saveRecord(e){e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());if(modalType==='lead'||modalType==='customer')data.value=Number(data.value||0);let list=modalType==='lead'?'leads':modalType==='customer'?'customers':'activities';if(editing){let i=db[list].findIndex(x=>x.id===editing);db[list][i]={...db[list][i],...data}}else{data.id=Date.now();if(modalType==='lead'&&!data.date)data.date=new Date().toISOString().slice(0,10);db[list].unshift(data);if(modalType==='lead'&&data.stage==='Won'&&!db.customers.some(c=>c.name.toLowerCase()===data.name.toLowerCase()))db.customers.push({id:Date.now()+1,name:data.name,type:data.type||'B2B',contact:data.contact,phone:data.phone,email:data.email,city:data.city})}persist();closeModal();toast('Record saved successfully')}
+function deleteRecord(list,id){if(!confirm('Delete this record? This cannot be undone.'))return;db[list]=db[list].filter(x=>x.id!==id);persist();toast('Record deleted')}
+function backupData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sunai-crm-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.leads)||!Array.isArray(d.customers)||!Array.isArray(d.activities))throw Error();if(!confirm('Restore backup and replace current CRM records?'))return;db=d;persist();toast('Backup restored')}catch(err){alert('Invalid backup file. Please select a SunAI CRM JSON backup.')}e.target.value=''};r.readAsText(f)}
+function resetDemo(){if(!confirm('Reset CRM to the original demo records?'))return;db=structuredClone(demo);persist();toast('Demo data restored')}
+function clearData(){if(!confirm('Permanently delete all leads, customers and activities from this browser?'))return;db={leads:[],customers:[],activities:[]};persist();toast('All CRM data deleted')}
+function exportCSV(){let cols=['name','contact','phone','email','city','type','source','value','stage','follow','date'],rows=[cols.join(','),...db.leads.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))];let blob=new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sunai-crm-leads.csv';a.click();URL.revokeObjectURL(a.href)}
+renderAll();
+</script>
+</body>
+</html>
